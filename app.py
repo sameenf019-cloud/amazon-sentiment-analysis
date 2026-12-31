@@ -1,11 +1,11 @@
-import joblib
+﻿import joblib
 import matplotlib.pyplot as plt
 import streamlit as st
 from wordcloud import WordCloud
 
 from utils import clean_text, load_data
 
-st.set_page_config(page_title="Review Sentiment", page_icon="💬")
+st.set_page_config(page_title="Review Sentiment", page_icon="ðŸ’¬")
 
 
 @st.cache_resource
@@ -31,7 +31,7 @@ elif page == "Data Overview":
     st.title("Data Overview")
     df = get_data()
     st.subheader("Class distribution")
-    st.bar_chart(df["sentiment"].value_counts())
+    fig, ax = plt.subplots(); df["sentiment"].value_counts().plot(kind="bar", ax=ax, rot=0); st.pyplot(fig)
     st.subheader("Word clouds")
     for column, label in zip(st.columns(2), ["positive", "negative"]):
         text = " ".join(df.loc[df["sentiment"] == label, "clean"])
@@ -53,3 +53,4 @@ else:
             show = st.success if label == "positive" else st.error
             show(f"Sentiment: {label.title()}")
             st.metric("Confidence", f"{probs[best]:.1%}")
+
